@@ -1,0 +1,14 @@
+{# ZATCA QR — Custom Print Format (Jinja). Apps: ksa_compliance + zatca_qr #}
+{# Option A — recommended (one helper): #}
+{% set qr_src = get_zatca_print_qr_img_src(doc) %}
+{% if qr_src %}
+<div class="text-center" style="margin-top: 1rem;">
+	<img src="{{ qr_src }}" width="200" height="200" alt="ZATCA QR" />
+</div>
+{% endif %}
+
+{# Option B — explicit Phase 2 vs TLV (same logic as Option A): #}
+{# {% set details = get_phase_2_print_details_if_siaf(doc) %} #}
+{# {% set p2_qr = details and details.siaf and details.siaf.qr_image_src %} #}
+{# {% set tlv_b64 = get_zatca_tlv_qr_for_invoice(doc.name) %} #}
+{# {% set qr_src = p2_qr or (tlv_b64 and ("data:image/png;base64," ~ tlv_b64)) %} #}

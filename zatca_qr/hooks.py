@@ -8,7 +8,10 @@ app_license = "mit"
 # Apps
 # ------------------
 
-# required_apps = []
+# Leave empty: ``bench install-app`` validates each ``required_apps`` entry by calling
+# GitHub (api.github.com). That breaks offline installs and bad DNS — even for
+# ``erpnext``. Ensure **erpnext** + **ksa_compliance** are installed on the site manually.
+required_apps = []
 
 # Each item in the list will be shown as an app in the apps page
 # add_to_apps_screen = [
@@ -74,10 +77,13 @@ app_license = "mit"
 # ----------
 
 # add methods and filters to jinja environment
-# jinja = {
-# 	"methods": "zatca_qr.utils.jinja_methods",
-# 	"filters": "zatca_qr.utils.jinja_filters"
-# }
+jinja = {
+	"methods": [
+		"zatca_qr.jinja_methods.get_zatca_tlv_qr_for_invoice",
+		"zatca_qr.jinja_methods.get_phase_2_print_details_if_siaf",
+		"zatca_qr.jinja_methods.get_zatca_print_qr_img_src",
+	],
+}
 
 # Installation
 # ------------
