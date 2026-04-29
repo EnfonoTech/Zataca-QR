@@ -13,7 +13,7 @@ bench --site <yoursite> install-app zatca_qr
 bench --site <yoursite> clear-cache
 ```
 
-Install **erpnext** and **ksa_compliance** on the site first. This app intentionally sets `required_apps = []` in `hooks.py` so `bench install-app` does **not** call GitHub (`api.github.com`) — listing dependencies there causes failures offline or when DNS cannot resolve GitHub.
+Install **erpnext** on the site first. **`ksa_compliance` is optional at the Python level** — `zatca_qr` no longer imports any function from it, so version drift between dev and prod won't break print. The app still reuses `ksa_compliance`'s DocTypes (`ZATCA Phase 1 Business Settings`, `ZATCA Business Settings`, `Sales Invoice Additional Fields`); install `ksa_compliance` if those DocTypes don't already exist on the site. `required_apps = []` in `hooks.py` keeps `bench install-app` from calling GitHub (`api.github.com`).
 
 ### Print format (Jinja)
 
