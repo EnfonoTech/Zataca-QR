@@ -1,22 +1,23 @@
 """
 Jinja helpers for ZATCA print (Phase 2 SIAF QR + legacy Phase-1-style TLV after migration).
 
-Depends on ``ksa_compliance`` (TLV helpers, Phase 1 ``get_qr_inputs``).
+Depends on ``ksa_compliance`` for ``generate_decoded_string``, ``generate_qrcode``, and Phase 1 ``get_qr_inputs``. ``format_date`` is inlined to support older ``ksa_compliance`` versions where it isn't exported.
 
 Example print HTML: ``zatca_qr/print_format_snippet.html``.
 """
 
 from __future__ import annotations
 
+import datetime
 from typing import Optional, cast
 
 import frappe
 from erpnext.accounts.doctype.pos_invoice.pos_invoice import POSInvoice
 from erpnext.accounts.doctype.sales_invoice.sales_invoice import SalesInvoice
 from frappe.model.document import Document
+from frappe.utils.data import get_time, getdate
 
 from ksa_compliance.jinja import (
-	format_date,
 	generate_decoded_string,
 	generate_qrcode,
 	get_qr_inputs,
@@ -24,6 +25,14 @@ from ksa_compliance.jinja import (
 from ksa_compliance.ksa_compliance.doctype.zatca_business_settings.zatca_business_settings import (
 	ZATCABusinessSettings,
 )
+
+
+def format_date(date: str, time: str) -> str:
+	"""ZATCA TLV timestamp: ``YYYY-MM-DDTHH:MM:SSZ`` (UTC). Inlined so older ``ksa_compliance`` builds that don't export this helper still work."""
+	posting_date = getdate(date)
+	t = get_time(time)
+	combined = datetime.datetime.combine(posting_date, t)
+	return combined.astimezone(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 def _get_sales_or_pos_invoice(invoice_name: str) -> SalesInvoice | POSInvoice | None:
